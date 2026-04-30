@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UniTask - Student Task Manager</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f6f9;
+        }
+
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            width: 80%;
+            margin: 30px auto;
+        }
+
+        .task-form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 5px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .task-list {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .task-item {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: grey;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #2c3e50;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>UniTask</h1>
+    <p>Simple Task Manager for University Students</p>
+</header>
+
+<div class="container">
+
+    <div class="task-form">
+        <h2>Add New Task</h2>
+        <input type="text" id="taskTitle" placeholder="Enter task title">
+        
+        <select id="taskCategory">
+            <option value="COMP1004">COMP1004</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Personal">Personal</option>
+        </select>
+
+        <input type="date" id="taskDate">
+        
+        <button onclick="addTask()">Add Task</button>
+    </div>
+
+    <div class="task-list">
+        <h2>Your Tasks</h2>
+        <div id="tasks"></div>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 UniTask | COMP1004 Project</p>
+</footer>
+
+<script>
+    function addTask() {
+        const title = document.getElementById("taskTitle").value;
+        const category = document.getElementById("taskCategory").value;
+        const date = document.getElementById("taskDate").value;
+
+        if (title === "") {
+            alert("Please enter a task title.");
+            return;
+        }
+
+        const taskDiv = document.createElement("div");
+        taskDiv.className = "task-item";
+        taskDiv.innerHTML = `
+            <strong>${title}</strong><br>
+            Category: ${category} <br>
+            Due: ${date} <br>
+            <button onclick="markComplete(this)">Complete</button>
+            <button onclick="deleteTask(this)">Delete</button>
+        `;
+
+        document.getElementById("tasks").appendChild(taskDiv);
+
+        document.getElementById("taskTitle").value = "";
+        document.getElementById("taskDate").value = "";
+    }
+
+    function deleteTask(button) {
+        button.parentElement.remove();
+    }
+
+    function markComplete(button) {
+        button.parentElement.classList.toggle("completed");
+    }
+</script>
+
+</body>
+</html>
+
